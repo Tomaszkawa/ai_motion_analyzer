@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <title>Sprawozdanie — AI Motion Analyzer (Unoszenie ramion)</title>
+  <style>
+    @page { margin: 18mm; }
+    body {
+      font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+      line-height: 1.45;
+      color: #1a1a1a;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      font-size: 11.5pt;
+    }
+    h1 { font-size: 1.55rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #ccc; padding-bottom: 0.25rem; }
+    h3 { font-size: 1rem; margin-top: 1.2rem; }
+    .meta { color: #444; margin-bottom: 1.5rem; }
+    .meta p { margin: 0.2rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 0.8rem 0 1rem; font-size: 0.95em; }
+    th, td { border: 1px solid #bbb; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f0f2f5; }
+    figure { margin: 1.2rem 0 1.6rem; page-break-inside: avoid; }
+    figure img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border: 1px solid #ddd;
+      display: block;
+    }
+    figcaption { font-size: 0.9em; color: #333; margin-top: 0.4rem; }
+    pre, code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #f6f8fa;
+      border: 1px solid #e1e4e8;
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .note { color: #555; font-size: 0.92em; }
+    ul { padding-left: 1.3rem; }
+    @media print {
+      body { padding: 0; max-width: none; }
+      a { color: inherit; text-decoration: none; }
+      figure img { max-width: 380px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Sprawozdanie z laboratorium</h1>
+  <h2 style="border:none;margin-top:0.2rem;">AI Motion Analyzer — Unoszenie ramion (kąty barków)</h2>
+
+  <div class="meta">
+    <p><strong>Przedmiot:</strong> Programowanie urządzeń mobilnych</p>
+    <p><strong>Temat:</strong> Lokalna analiza ruchu człowieka (Edge AI) — Flutter / Dart / Google ML Kit</p>
+    <p><strong>Zadanie indywidualne:</strong> Grupa 3 — Unoszenie ramion (kąty barków)</p>
+    <p><strong>Data:</strong> grudzień 2026</p>
+    <p><strong>Autor:</strong> <em>[uzupełnij: Imię i nazwisko, nr albumu]</em></p>
+  </div>
+
+  <h2>1. Cel laboratorium</h2>
+  <p>
+    Celem było opracowanie aplikacji mobilnej wykorzystującej lokalny model AI do analizy ruchu
+    człowieka w czasie rzeczywistym. Aplikacja przetwarza obraz z kamery, estymuje pozycję ciała,
+    rysuje szkielet oraz oblicza parametry geometryczne ruchu. Obliczenia odbywają się na urządzeniu
+    (Edge AI), bez zewnętrznego serwera.
+  </p>
+  <p>
+    W zadaniu indywidualnym skupiono się na <strong>unoszeniu ramion</strong> — monitorowaniu kątów
+    w stawach barkowych.
+  </p>
+
+  <h2>2. Opis rozwiązania</h2>
+  <p>Aplikacja <strong>AI Motion Analyzer</strong>:</p>
+  <ol>
+    <li>pobiera strumień obrazu z kamery,</li>
+    <li>konwertuje klatkę do <code>InputImage</code> (format, rotacja),</li>
+    <li>uruchamia <strong>Google ML Kit Pose Detection</strong> (do 33 punktów ciała),</li>
+    <li>oblicza kąty wybranych stawów,</li>
+    <li>nakłada grafikę 2D (<code>CustomPainter</code>) na <code>CameraPreview</code>.</li>
+  </ol>
+  <p>Dla trybu <strong>Unoszenie ramion</strong>:</p>
+  <table>
+    <thead><tr><th>Staw</th><th>Punkty A–B–C</th></tr></thead>
+    <tbody>
+      <tr><td>Lewy bark</td><td>łokieć L – bark L – biodro L</td></tr>
+      <tr><td>Prawy bark</td><td>łokieć P – bark P – biodro P</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Wymagania funkcjonalne — realizacja</h2>
+  <table>
+    <thead><tr><th>Funkcjonalność</th><th>Priorytet</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Podgląd kamery</td><td>Obowiązkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>Detekcja pozycji ciała</td><td>Obowiązkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>Punkty charakterystyczne</td><td>Obowiązkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>Rysowanie szkieletu</td><td>Obowiązkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>Obliczanie kąta stawu</td><td>Obowiązkowe</td><td>Zrealizowano (barki)</td></tr>
+      <tr><td>Wyświetlanie kąta na obrazie</td><td>Obowiązkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>Kolor szkieletu od kąta</td><td>Obowiązkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>Licznik powtórzeń</td><td>Dodatkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>Wykres kąta w czasie</td><td>Dodatkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>FPS i czas inferencji</td><td>Dodatkowe</td><td>Zrealizowano</td></tr>
+      <tr><td>Eksport CSV</td><td>Dodatkowe</td><td>Nie zrealizowano</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Architektura</h2>
+  <pre>Kamera
+  → InputImage (format, rotacja)
+  → ML Kit Pose Detection
+  → kąty (dart:math)
+  → CustomPainter + Stack nad CameraPreview</pre>
+  <table>
+    <thead><tr><th>Plik</th><th>Rola</th></tr></thead>
+    <tbody>
+      <tr><td><code>lib/screens/analyzer_screen.dart</code></td><td>UI, kamera, START/STOP/RESET</td></tr>
+      <tr><td><code>lib/utils/input_image_converter.dart</code></td><td>CameraImage → InputImage</td></tr>
+      <tr><td><code>lib/pose/angle_calculator.dart</code></td><td>Wzór kąta, kolory, stawy</td></tr>
+      <tr><td><code>lib/pose/pose_painter.dart</code></td><td>CustomPainter — grafika 2D</td></tr>
+      <tr><td><code>lib/pose/rep_counter.dart</code></td><td>Licznik powtórzeń</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Biblioteki: <code>camera</code>, <code>google_mlkit_pose_detection</code>,
+    <code>google_mlkit_commons</code>, <code>permission_handler</code>, <code>fl_chart</code>.
+  </p>
+
+  <h2>5. Obliczanie kąta stawu</h2>
+  <p>
+    Dla stawu B (bark) i punktów A, C:
+    θ = arccos((BA · BC) / (|BA| · |BC|)) × 180 / π.
+    Odrzucane są punkty o niskiej wiarygodności oraz wektory zerowe.
+    Kolor szkieletu zależy od wartości kąta.
+  </p>
+
+  <h2>6. Zadanie indywidualne: unoszenie ramion</h2>
+  <p>
+    Tryb <strong>Unoszenie ramion</strong> pokazuje kąty lewego i prawego barku.
+    Uniesienie ramienia zwiększa kąt; wykres przedstawia przebieg w czasie.
+    Poniżej zrzuty z działającej aplikacji (emulator Android + kamera laptopa).
+  </p>
+
+  <figure>
+    <img src="img/01_unoszenie_start.jpg" alt="Rys. 1 — start unoszenia" />
+    <figcaption><strong>Rys. 1.</strong> Detekcja pozycji — start unoszenia ramion (status, dwa kąty barków, Edge AI).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="img/02_unoszenie_asymetria.jpg" alt="Rys. 2 — asymetria" />
+    <figcaption><strong>Rys. 2.</strong> Asymetria kątów L/P — niezależny pomiar obu barków.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="img/03_unoszenie_symetria.jpg" alt="Rys. 3 — symetria" />
+    <figcaption><strong>Rys. 3.</strong> Oba ramiona uniesione; aktywny tryb „Unoszenie ramion”, szkielet i etykiety na podglądzie.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="img/04_unoszenie_wysoki_kat.jpg" alt="Rys. 4 — wysoki kąt" />
+    <figcaption><strong>Rys. 4.</strong> Wysoki kąt prawego barku (~82°); FPS oraz czas inferencji na HUD.</figcaption>
+  </figure>
+
+  <h2>7. Testy i obserwacje</h2>
+  <ul>
+    <li>Emulator Android (API 37) + kamera laptopa (<code>webcam0</code>).</li>
+    <li>Czas inferencji w testach: ok. 20–90&nbsp;ms; FPS ok. 12–15.</li>
+    <li>Mapowanie współrzędnych ML Kit → canvas uwzględnia rotację sensora i lustro kamery przedniej.</li>
+  </ul>
+
+  <h2>8. Wnioski</h2>
+  <ol>
+    <li>Integracja Pose Detection z Flutterem umożliwia lokalną analizę ruchu bez chmury.</li>
+    <li><code>CustomPainter</code> wystarcza do wizualizacji punktów, szkieletu i kątów.</li>
+    <li>Dla unoszenia ramion kąty barków (łokieć–bark–biodro) dobrze oddają zakres ruchu.</li>
+    <li>Pomiary FPS i inferencji potwierdzają charakter Edge AI.</li>
+  </ol>
+
+  <h2>9. Źródła</h2>
+  <ol>
+    <li>Instrukcja laboratoryjna <em>AI Motion Analyzer</em>.</li>
+    <li>Dokumentacja Flutter — https://docs.flutter.dev/</li>
+    <li>Google ML Kit Pose Detection — https://developers.google.com/ml-kit/vision/pose-detection</li>
+  </ol>
+
+  <p class="note">
+    Wskazówka: otwórz ten plik w przeglądarce i użyj <strong>Drukuj → Zapisz jako PDF</strong>,
+    aby uzyskać PDF do oddania. Uzupełnij dane autora na górze strony.
+  </p>
+</body>
+</html>
