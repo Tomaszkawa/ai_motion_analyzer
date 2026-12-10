@@ -8,10 +8,10 @@ Aplikacja lab Flutter (Edge AI): kamera → ML Kit Pose Detection → szkielet +
 
 ## Status
 
-- Branch: `master` · **brak commitów** · wszystkie pliki untracked
+- Branch: `main` · commit `6b84415` (initial) · lokalne repo OK
+- Sprawozdanie: `sprawozdanie/` (MD + HTML + 4 screeny unoszenia ramion)
+- Online remote (Cursor Origin / GitHub CLI): **niedostępne na tym Windowsie** (Origin nie wspiera native Win; brak `gh` i WSL)
 - Emulator: `Medium_Phone_API_37.0` + webcam0
-- Fix rotacji szkieletu wgrany; app uruchamiana OK przez `adb install` + `am start` (gdy `flutter run` wisi na install)
-- APK debug: `build\app\outputs\flutter-apk\app-debug.apk`
 
 ## Done so far
 
