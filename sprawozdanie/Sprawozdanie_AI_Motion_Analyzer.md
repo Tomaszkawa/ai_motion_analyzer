@@ -5,7 +5,7 @@
 **Temat:** Lokalna analiza ruchu człowieka (Edge AI) z użyciem Flutter / Dart / Google ML Kit  
 **Zadanie indywidualne:** Grupa 3 — Unoszenie ramion (kąty barków)  
 **Data:** grudzień 2026  
-**Autor:** *[uzupełnij: Imię i nazwisko, nr albumu]*
+**Autor:** Tomasz Kawa, nr indeksu 180069
 
 ---
 
